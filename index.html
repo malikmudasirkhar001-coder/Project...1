@@ -1498,67 +1498,7 @@
         </div>
     </div>
 
-    <!-- Transaction Successful Full Screen (NEW DESIGN) -->
-    <div id="success-screen" class="app-screen">
-        <div class="success-phone-screen" id="capture-area">
-            
-            <div class="success-back-btn" onclick="navigateTo('home-screen')">←</div>
-
-            <div class="success-logo-container">
-                <img src="https://i.ibb.co/pBS7MV55/164160.jpg" alt="Logo" crossorigin="anonymous">
-            </div>
-
-            <div class="success-date-time" id="rec-tid-date">October 30, 2026 at 22:57</div>
-            <div class="success-status">Transaction Successful</div>
-            <div class="success-payment-type" id="rec-sub-desc">QR Payment</div>
-
-            <div class="success-receipt-card">
-                <div class="success-amount" id="rec-amt">Rs. 1,300<span class="decimals">.00</span></div>
-                <div class="success-transferred-to">transferred to</div>
-                <div class="success-receiver-name" id="rec-name">Peer G Cafe</div>
-                <div class="success-receiver-number" id="rec-num">983655677</div>
-
-                <div class="success-right-cutout"></div>
-
-                <div class="success-details-section">
-                    <div class="success-detail-row">
-                        <span class="success-detail-label">Transaction Amount</span>
-                        <span class="success-detail-value" id="rec-footer-amt">Rs. 1,300.00</span>
-                    </div>
-                    <div class="success-detail-row">
-                        <span class="success-detail-label">TID</span>
-                        <span class="success-detail-value" id="rec-footer-tid">728721571181</span>
-                    </div>
-                </div>
-
-                <!-- Hidden elements to keep JavaScript working -->
-                <div style="display: none;">
-                    <span id="rec-from-name"></span>
-                    <span id="rec-from-number"></span>
-                    <span id="rec-statement"></span>
-                    <div id="rec-statement-row"></div>
-                </div>
-            </div>
-
-            <div class="success-secure-text">
-                Securely sent via <img src="https://i.ibb.co/9HSRyfTC/1.png" alt="Secure Icon" class="success-secure-icon" crossorigin="anonymous">
-            </div>
-
-            <div class="success-button-container">
-                <button class="success-btn" id="saveBtn" onclick="downloadReceiptNew()">
-                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Save
-                </button>
-                <button class="success-btn" id="shareBtn" onclick="shareReceiptNew()">
-                    <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-                    Share with notifier
-                </button>
-            </div>
-            
-            <div class="success-home-indicator"></div>
-
-        </div>
-    </div>
+    <!-- Transaction Successful Receipt moved to separate file: receipt.html -->
 
     <div id="sms-inbox-screen" class="app-screen">
         <div class="top-bar">
@@ -1876,13 +1816,40 @@
     const urlParams = new URLSearchParams(window.location.search);
     const isStatementAction = urlParams.get('action') === 'view' || urlParams.get('action') === 'repeat';
 
+    const RECEIPT_PAGE_PATH = 'receipt.html';
+
+    function openReceiptPage(item, playSound = false) {
+        const payload = {
+            id: item.id || item.tid || String(Math.floor(100000000000 + Math.random() * 900000000000)),
+            type: item.type || 'QR Payment',
+            direction: item.direction || 'out',
+            recipient: item.recipient || item.accountTitle || '',
+            detail: item.detail || item.targetDetail || '',
+            amount: Number(item.amount || 0),
+            fromName: item.fromName || 'AZIZ BIBI',
+            fromNumber: item.fromNumber || '03084191378',
+            fee: item.fee || 'Free',
+            date: item.date || new Date().toISOString(),
+            statement: item.statement || '',
+            playSound: Boolean(playSound)
+        };
+        localStorage.setItem('jazzcash_receipt_data', JSON.stringify(payload));
+        window.location.href = RECEIPT_PAGE_PATH;
+    }
+
     if (sessionStorage.getItem('jazzcash_initialized') === 'true' || isStatementAction) {
-        // User is already logged in or coming from statement
+        // User is already initialized or coming back from receipt.html / statement.html
         document.getElementById('splash-screen').classList.remove('active');
         document.getElementById('home-screen').classList.add('active');
-        if (!isStatementAction) {
-            document.getElementById('home-banner').style.display = 'none';
-            document.getElementById('home-balance-panel').style.display = 'block';
+        const bottomNavInit = document.getElementById('main-bottom-nav');
+        if (bottomNavInit) bottomNavInit.classList.remove('is-hidden');
+        if (sessionStorage.getItem('jazzcash_logged_in') === 'true') {
+            const loginBanner = document.getElementById('home-banner');
+            const balancePanel = document.getElementById('home-balance-panel');
+            const accountActions = document.getElementById('home-account-actions');
+            if (loginBanner) loginBanner.style.display = 'none';
+            if (balancePanel) balancePanel.classList.add('visible');
+            if (accountActions) accountActions.style.display = 'flex';
         }
     } else {
         // First time loading
@@ -1913,15 +1880,8 @@
     };
 
     function showReceipt(item) {
-        document.getElementById('rec-amt').innerText = 'Rs. ' + item.amount.toFixed(2);
-        document.getElementById('rec-name').innerText = item.recipient;
-        document.getElementById('rec-num').innerText = item.detail || '';
-        document.getElementById('rec-footer-amt').innerText = 'Rs. ' + item.amount.toFixed(2);
-        document.getElementById('rec-footer-tid').innerText = item.id;
-        document.getElementById('rec-tid-date').innerText = new Date(item.date).toLocaleString();
-        
-        document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
-        document.getElementById('success-screen').classList.add('active');
+        if (!item) return;
+        openReceiptPage(item, false);
     }
 
     let navigationStack = ['home-screen'];
@@ -1935,7 +1895,7 @@
     let html5QrCode = null;
     let customProfileImg = "https://i.ibb.co/3Y74Vy3y/3Y74Vy3y.png";
     let currentSelectMode = 'bank';
-    let isUserLoggedIn = false; 
+    let isUserLoggedIn = sessionStorage.getItem('jazzcash_logged_in') === 'true';
     let billState = { category: '', reference: '', recipient: '', amount: 0, pin: '' };
     let loadState = { service: '', operator: 'Jazz', number: '', amount: 0, pin: '' };
     let scanState = { text: '', name: '', number: '', tid: '', amount: 0, statement: '' };
@@ -2865,30 +2825,7 @@
     function openTransactionReceipt(index) {
         const item = transactions[Number(index)];
         if (!item) return;
-        const amount = Number(item.amount || 0);
-        txData = {
-            type: item.type || 'JazzCash Transfer',
-            targetName: item.recipient || '',
-            targetDetail: item.detail || '',
-            amount,
-            accountTitle: item.recipient || '',
-            tid: item.id || '',
-            statement: item.statement || ''
-        };
-        setReceiptHeader(item.id, item.date);
-        
-        document.getElementById('rec-amt').innerText = 'Rs. ' + amount.toFixed(2);
-        document.getElementById('rec-sub-desc').innerText = item.direction === 'in' ? 'Received via ' + txData.type : 'QR Payment';
-        document.getElementById('rec-name').innerText = item.recipient || 'JazzCash Wallet';
-        document.getElementById('rec-num').innerText = item.detail || '';
-        document.getElementById('rec-footer-amt').innerText = 'Rs. ' + amount.toFixed(2);
-        document.getElementById('rec-footer-tid').innerText = item.id;
-        
-        document.getElementById('rec-from-name').innerText = profileDisplayName;
-        document.getElementById('rec-from-number').innerText = '03084191378';
-        document.getElementById('rec-statement').innerText = item.statement || '';
-        
-        navigateTo('success-screen');
+        openReceiptPage(item, false);
     }
 
     function repeatTransaction(index) {
@@ -3429,6 +3366,7 @@
                     loginPinStr = "";
                     renderKeyLoginDots();
                     isUserLoggedIn = true;
+                    sessionStorage.setItem('jazzcash_logged_in', 'true');
                     document.getElementById('loader-overlay').style.display = 'none';
                     
                     document.getElementById('home-username').innerText = profileDisplayName;
@@ -4204,21 +4142,7 @@
             triggerLoaderWithFlow(() => {
                 const generatedTid = String(Math.floor(100000000000 + Math.random() * 900000000000));
                 txData.tid = txData.tid || generatedTid;
-                
-                const now = new Date();
-                
-                setReceiptHeader(txData.tid, now);
-                document.getElementById('rec-amt').innerText = "Rs. " + txData.amount.toFixed(2);
-                document.getElementById('rec-sub-desc').innerText = "QR Payment"; 
-                document.getElementById('rec-name').innerText = txData.accountTitle;
-                document.getElementById('rec-num').innerText = txData.targetDetail;
-                document.getElementById('rec-footer-amt').innerText = "Rs. " + txData.amount.toFixed(2);
-                document.getElementById('rec-footer-tid').innerText = txData.tid;
-                
-                document.getElementById('rec-from-name').innerText = profileDisplayName;
-                document.getElementById('rec-from-number').innerText = '03084191378';
-                document.getElementById('rec-statement').innerText = txData.statement || '';
-                
+
                 const completedItem = recordTransaction({
                     tid: txData.tid,
                     type: txData.type || 'JazzCash Transfer',
@@ -4227,9 +4151,8 @@
                     amount: txData.amount,
                     statement: txData.statement || ''
                 });
-                
-                navigateTo('success-screen');
-                setTimeout(playPaymentSuccessSound, 3000); // 3 Second Delay
+
+                openReceiptPage(completedItem, true);
             }, 2000);
         }
     }
