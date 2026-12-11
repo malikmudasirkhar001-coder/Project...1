@@ -25,10 +25,10 @@
 
         .success-phone-screen {
             width: 100%;
-            max-width: 420px;
+            max-width: 390px;
             min-height: 100vh;
             background-color: #ffffff;
-            padding: 24px 20px 32px 20px;
+            padding: 32px 16px 28px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -37,10 +37,10 @@
 
         .success-back-btn {
             position: absolute;
-            top: 18px;
-            left: 18px;
-            font-size: 22px;
-            color: #555555;
+            top: 14px;
+            left: 14px;
+            font-size: 20px;
+            color: #666666;
             font-weight: 400;
             cursor: pointer;
             z-index: 5;
@@ -49,182 +49,235 @@
             padding: 4px 8px;
         }
 
-        .success-logo-container {
-            width: 74px;
-            height: 74px;
-            background-color: #3b0707;
+        /* Double-ring dusty maroon/rose logo matching original screenshot */
+        .success-logo-outer {
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
-            border: 6px solid #e3d5d5;
+            background-color: #e6d2d3;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-            margin-top: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 18px;
+            flex-shrink: 0;
+        }
+
+        .success-logo-mid {
+            width: 69px;
+            height: 69px;
+            border-radius: 50%;
+            background-color: #ceafad;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-logo-container {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 60% 50%, #7a1418 0%, #3b0b0d 62%, #231111 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
             overflow: hidden;
+            position: relative;
         }
 
         .success-logo-container img {
-            width: 100%;
-            height: 100%;
+            width: 112%;
+            height: 112%;
             object-fit: cover;
+            mix-blend-mode: lighten;
         }
 
         .success-date-time {
-            font-size: 13px;
-            color: #6b6b6b;
-            margin-bottom: 6px;
+            font-size: 12.5px;
+            color: #6d6d6d;
+            margin-bottom: 12px;
             font-weight: 400;
+            letter-spacing: 0.1px;
         }
 
         .success-status {
             font-size: 22px;
             font-weight: 700;
-            color: #6b1212;
-            margin-bottom: 8px;
-            letter-spacing: 0.2px;
+            color: #731414;
+            margin-bottom: 18px;
+            letter-spacing: 0.15px;
             text-align: center;
-        }
-
-        .success-payment-type {
-            font-size: 15px;
-            font-weight: 500;
-            color: #777777;
-            margin-bottom: 22px;
-        }
-
-        .success-receipt-card {
-            background-color: #ffffff;
-            width: 100%;
-            max-width: 345px;
-            border-radius: 16px;
-            padding: 26px 22px 22px 22px;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.09);
-            position: relative;
-            text-align: center;
-        }
-
-        .success-amount {
-            font-size: 32px;
-            font-weight: 800;
-            color: #1a1a1a;
-            margin-bottom: 6px;
-            letter-spacing: -0.3px;
             line-height: 1.15;
         }
 
-        .success-amount .decimals {
+        .success-payment-type {
             font-size: 16px;
+            font-weight: 500;
+            color: #787878;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        /* Main Receipt Card: ~91.5% width, exact block heights */
+        .success-receipt-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 356px;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10), 0 1px 4px rgba(0, 0, 0, 0.04);
+            position: relative;
+            text-align: center;
+            overflow: visible;
+        }
+
+        /* Block 1: Amount + Recipient (~156px height) */
+        .receipt-top-block {
+            padding: 24px 18px 18px 18px;
+        }
+
+        .success-amount {
+            font-size: 31px;
+            font-weight: 800;
+            color: #1c1c1c;
+            margin-bottom: 10px;
+            letter-spacing: -0.4px;
+            line-height: 1.1;
+        }
+
+        .success-amount .decimals {
+            font-size: 14.5px;
             font-weight: 700;
             vertical-align: super;
             position: relative;
-            top: -3px;
+            top: -4px;
+            margin-left: 1px;
         }
 
         .success-transferred-to {
             font-size: 14px;
-            color: #777777;
-            margin-bottom: 8px;
+            color: #787878;
+            margin-bottom: 10px;
+            font-weight: 400;
         }
 
         .success-receiver-name {
-            font-size: 19px;
+            font-size: 18.5px;
             font-weight: 700;
-            color: #1f1f1f;
-            margin-bottom: 6px;
+            color: #222222;
+            margin-bottom: 9px;
             word-break: break-word;
+            line-height: 1.2;
         }
 
         .success-receiver-number {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 500;
-            color: #777777;
-            margin-bottom: 18px;
+            color: #787878;
+            letter-spacing: 0.15px;
         }
 
+        /* Divider with left/right semi-circular cutouts (used on ALL 3 lines) */
         .success-divider-cutout {
             position: relative;
             display: flex;
             align-items: center;
-            margin: 14px -22px;
+            height: 2px;
+            margin: 0;
         }
 
         .success-divider-cutout::before,
         .success-divider-cutout::after {
             content: '';
-            width: 18px;
-            height: 18px;
-            background-color: #f4f4f4;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background-color: #ececec;
             border-radius: 50%;
-            flex-shrink: 0;
+            z-index: 2;
         }
 
         .success-divider-cutout::before {
-            margin-left: -9px;
-            box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.06);
+            left: -7px;
+            box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.08);
         }
 
         .success-divider-cutout::after {
-            margin-right: -9px;
-            box-shadow: inset 2px 0 3px rgba(0, 0, 0, 0.06);
+            right: -7px;
+            box-shadow: inset 2px 0 3px rgba(0, 0, 0, 0.08);
         }
 
         .success-dashed-line {
-            flex: 1;
-            border-bottom: 2px dashed #e5e7eb;
-            margin: 0 12px;
+            width: 100%;
+            border-bottom: 1.8px dashed #e2e4e8;
+            margin: 0 22px;
         }
 
-        .success-plain-dashed {
-            border-bottom: 2px dashed #e5e7eb;
-            margin: 16px 0;
-        }
-
-        .success-details-section {
-            text-align: left;
-        }
-
-        .success-detail-row {
+        /* Block 2: Transaction Fee (~46px height) */
+        .receipt-fee-block {
+            padding: 10px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 15px;
+            text-align: left;
+            min-height: 46px;
         }
 
-        .success-detail-row.align-top {
+        /* Block 3: From (~84px height) */
+        .receipt-from-block {
+            padding: 15px 18px 16px 18px;
+            display: flex;
+            justify-content: space-between;
             align-items: flex-start;
+            text-align: left;
+            min-height: 84px;
+        }
+
+        /* Block 4: TID (~53px height) */
+        .receipt-tid-block {
+            padding: 16px 18px 18px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            min-height: 52px;
         }
 
         .success-detail-label {
-            color: #666666;
+            font-size: 14px;
+            color: #585858;
             font-weight: 500;
         }
 
         .success-detail-value {
-            color: #1f1f1f;
+            font-size: 14.5px;
+            color: #222222;
             font-weight: 500;
             text-align: right;
+            letter-spacing: 0.2px;
         }
 
         .success-fee-badge {
-            background-color: #e6f4ea;
+            background-color: #e8f5e9;
             color: #2e8b57;
             font-size: 13px;
             font-weight: 600;
             padding: 5px 14px;
             border-radius: 14px;
+            line-height: 1.1;
         }
 
         .success-from-right {
             text-align: right;
-            line-height: 1.4;
+            line-height: 1.35;
         }
 
         .success-from-name {
-            font-size: 15px;
-            font-weight: 600;
-            color: #1f1f1f;
-            margin-bottom: 3px;
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #222222;
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
         }
 
         .success-from-account-label,
@@ -234,19 +287,21 @@
             font-weight: 400;
         }
 
+        /* Securely sent via footer right below card */
         .success-secure-text {
-            font-size: 12px;
-            color: #444444;
-            margin-top: 22px;
-            margin-bottom: 20px;
+            font-size: 11.5px;
+            color: #333333;
+            margin-top: 16px;
+            margin-bottom: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 5px;
+            font-weight: 400;
         }
 
         .success-secure-icon {
-            height: 18px;
+            height: 17px;
             width: auto;
             object-fit: contain;
             display: inline-block;
@@ -257,17 +312,17 @@
             display: flex;
             gap: 10px;
             width: 100%;
-            max-width: 345px;
+            max-width: 356px;
             justify-content: center;
-            margin-top: 4px;
+            margin-top: 2px;
             margin-bottom: 24px;
         }
 
         .success-btn {
             flex: 1;
-            padding: 10px 0;
+            padding: 9px 0;
             border-radius: 20px;
-            border: 1px solid #d1d5db;
+            border: 1px solid #d5d7dc;
             background-color: #ffffff;
             color: #444444;
             font-size: 12px;
@@ -292,14 +347,6 @@
             stroke-linecap: round;
             stroke-linejoin: round;
         }
-
-        .success-home-indicator {
-            width: 120px;
-            height: 4px;
-            background-color: #d1d5db;
-            border-radius: 10px;
-            margin-top: auto;
-        }
     </style>
 </head>
 <body>
@@ -307,8 +354,12 @@
     <div class="success-phone-screen" id="capture-area">
         <button class="success-back-btn" onclick="goHome()" aria-label="Back">←</button>
 
-        <div class="success-logo-container">
-            <img src="https://i.ibb.co/pBS7MV55/164160.jpg" alt="JazzCash Logo" crossorigin="anonymous">
+        <div class="success-logo-outer">
+            <div class="success-logo-mid">
+                <div class="success-logo-container">
+                    <img src="https://i.ibb.co/pBS7MV55/164160.jpg" alt="JazzCash Logo" crossorigin="anonymous">
+                </div>
+            </div>
         </div>
 
         <div class="success-date-time" id="rec-tid-date">December 10,2026 at 21:29</div>
@@ -316,40 +367,42 @@
         <div class="success-payment-type" id="rec-sub-desc">QR Payment</div>
 
         <div class="success-receipt-card">
-            <div class="success-amount" id="rec-amt">Rs. 2,000<span class="decimals">.00</span></div>
-            <div class="success-transferred-to">transferred to</div>
-            <div class="success-receiver-name" id="rec-name">Owaisia Broast Shop</div>
-            <div class="success-receiver-number" id="rec-num">Account # 03024954960</div>
+            <div class="receipt-top-block">
+                <div class="success-amount" id="rec-amt">Rs. 2,000<span class="decimals">.00</span></div>
+                <div class="success-transferred-to">transferred to</div>
+                <div class="success-receiver-name" id="rec-name">Owaisia Broast Shop</div>
+                <div class="success-receiver-number" id="rec-num">Account # 03024954960</div>
+            </div>
 
             <div class="success-divider-cutout">
                 <div class="success-dashed-line"></div>
             </div>
 
-            <div class="success-details-section">
-                <div class="success-detail-row">
-                    <span class="success-detail-label">Transaction Fee</span>
-                    <span class="success-fee-badge" id="rec-fee">Free</span>
-                </div>
+            <div class="receipt-fee-block">
+                <span class="success-detail-label">Transaction Fee</span>
+                <span class="success-fee-badge" id="rec-fee">Free</span>
+            </div>
 
-                <div class="success-divider-cutout">
-                    <div class="success-dashed-line"></div>
-                </div>
+            <div class="success-divider-cutout">
+                <div class="success-dashed-line"></div>
+            </div>
 
-                <div class="success-detail-row align-top">
-                    <span class="success-detail-label">From</span>
-                    <div class="success-from-right">
-                        <div class="success-from-name" id="rec-from-name">AZIZ BIBI</div>
-                        <div class="success-from-account-label">Account #</div>
-                        <div class="success-from-number" id="rec-from-number">03084191378</div>
-                    </div>
+            <div class="receipt-from-block">
+                <span class="success-detail-label">From</span>
+                <div class="success-from-right">
+                    <div class="success-from-name" id="rec-from-name">AZIZ BIBI</div>
+                    <div class="success-from-account-label">Account #</div>
+                    <div class="success-from-number" id="rec-from-number">03084191378</div>
                 </div>
+            </div>
 
-                <div class="success-plain-dashed"></div>
+            <div class="success-divider-cutout">
+                <div class="success-dashed-line"></div>
+            </div>
 
-                <div class="success-detail-row">
-                    <span class="success-detail-label">TID</span>
-                    <span class="success-detail-value" id="rec-footer-tid">433005368276</span>
-                </div>
+            <div class="receipt-tid-block">
+                <span class="success-detail-label">TID</span>
+                <span class="success-detail-value" id="rec-footer-tid">433005368276</span>
             </div>
         </div>
 
@@ -367,8 +420,6 @@
                 Share with notifier
             </button>
         </div>
-
-        <div class="success-home-indicator"></div>
     </div>
 
     <audio id="payment-success-sound" preload="auto">
@@ -456,11 +507,9 @@
             const captureArea = document.getElementById('capture-area');
             const buttonContainer = captureArea.querySelector('.success-button-container');
             const backBtn = captureArea.querySelector('.success-back-btn');
-            const homeIndicator = captureArea.querySelector('.success-home-indicator');
 
             if (buttonContainer) buttonContainer.style.visibility = 'hidden';
             if (backBtn) backBtn.style.visibility = 'hidden';
-            if (homeIndicator) homeIndicator.style.visibility = 'hidden';
 
             const canvas = await html2canvas(captureArea, {
                 scale: 2,
@@ -470,7 +519,6 @@
 
             if (buttonContainer) buttonContainer.style.visibility = 'visible';
             if (backBtn) backBtn.style.visibility = 'visible';
-            if (homeIndicator) homeIndicator.style.visibility = 'visible';
 
             return canvas;
         }
