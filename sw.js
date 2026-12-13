@@ -16,7 +16,6 @@ const CORE_FILES = [
   '/111.png'
 ];
 
-// Install: Har file ko alag save karega taake kisi 1 file ke error se offline fail na ho
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -28,7 +27,6 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-// Activate: Purana cache saaf karega
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -40,7 +38,6 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch: Net ho to live laaye + cache update kare; net na ho to offline cache se chalaye
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
