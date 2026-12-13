@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JazzCash - Digital Wallet App</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#3b0707" />
+    <link rel="apple-touch-icon" href="/100.png" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
@@ -4257,5 +4260,15 @@
     }
 </script>
 
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then((reg) => console.log('Offline Ready:', reg.scope))
+        .catch((err) => console.log('SW Error:', err));
+    });
+  }
+</script>
 </body>
 </html>
