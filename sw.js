@@ -1,64 +1,62 @@
-const CACHE_NAME = 'network-error-v1';
+const CACHE_NAME = 'jazzcash-offline-v2';
 
-// Sirf ye files cache hongi
-const PRECACHE_URLS = [
+const CORE_FILES = [
   '/',
   '/index.html',
+  '/receipt.html',
+  '/statement.html',
+  '/bill-payments.html',
+  '/history.html',
+  '/mobile-load.html',
+  '/profile.html',
   '/offline.html',
-  '/manifest.json'
+  '/manifest.json',
+  '/1.mp3',
+  '/100.png',
+  '/111.png'
 ];
 
+// Install: Har file ko alag save karega taake kisi 1 file ke error se offline fail na ho
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_URLS);
-    }).then(() => self.skipWaiting())
+      return Promise.allSettled(
+        CORE_FILES.map((url) => cache.add(url).catch(() => {}))
+      );
+    })
   );
+  self.skipWaiting();
 });
 
+// Activate: Purana cache saaf karega
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+      )
+    )
   );
+  self.clients.claim();
 });
 
+// Fetch: Net ho to live laaye + cache update kare; net na ho to offline cache se chalaye
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, networkResponse.clone());
-            });
-          }
-        }).catch(() => {});
-        return cachedResponse;
-      }
-
-      return fetch(event.request).then((networkResponse) => {
+    fetch(event.request)
+      .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return networkResponse;
-      }).catch(() => {
-        if (event.request.mode === 'navigate') {
-          return caches.match('/offline.html');
-        }
-      });
-    })
+      })
+      .catch(() => {
+        return caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+          return cached || caches.match('/index.html');
+        });
+      })
   );
 });
