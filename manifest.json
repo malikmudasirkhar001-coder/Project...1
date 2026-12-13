@@ -1,0 +1,25 @@
+{
+  "name": "JazzCash",
+  "short_name": "JazzCash",
+  "description": "JazzCash Digital Wallet App",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b0707",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/100.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/100.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

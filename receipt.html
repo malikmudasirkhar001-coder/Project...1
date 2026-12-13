@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Successful - JazzCash</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .success-phone-screen {
+            width: 100%;
+            max-width: 390px;
+            min-height: 100vh;
+            background-color: #ffffff;
+            padding: 32px 16px 28px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .success-back-btn {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            font-size: 20px;
+            color: #666666;
+            font-weight: 400;
+            cursor: pointer;
+            z-index: 5;
+            background: none;
+            border: none;
+            padding: 4px 8px;
+        }
+
+        /* Double-ring dusty maroon/rose logo matching original screenshot */
+        .success-logo-outer {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #e6d2d3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 18px;
+            flex-shrink: 0;
+        }
+
+        .success-logo-mid {
+            width: 69px;
+            height: 69px;
+            border-radius: 50%;
+            background-color: #ceafad;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-logo-container {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 60% 50%, #7a1418 0%, #3b0b0d 62%, #231111 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .success-logo-container img {
+            width: 112%;
+            height: 112%;
+            object-fit: cover;
+            mix-blend-mode: lighten;
+        }
+
+        .success-date-time {
+            font-size: 12.5px;
+            color: #6d6d6d;
+            margin-bottom: 12px;
+            font-weight: 400;
+            letter-spacing: 0.1px;
+        }
+
+        .success-status {
+            font-size: 22px;
+            font-weight: 700;
+            color: #731414;
+            margin-bottom: 18px;
+            letter-spacing: 0.15px;
+            text-align: center;
+            line-height: 1.15;
+        }
+
+        .success-payment-type {
+            font-size: 16px;
+            font-weight: 500;
+            color: #787878;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        /* Main Receipt Card: ~91.5% width, exact block heights */
+        .success-receipt-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 356px;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10), 0 1px 4px rgba(0, 0, 0, 0.04);
+            position: relative;
+            text-align: center;
+            overflow: visible;
+        }
+
+        /* Block 1: Amount + Recipient (~156px height) */
+        .receipt-top-block {
+            padding: 24px 18px 18px 18px;
+        }
+
+        .success-amount {
+            font-size: 31px;
+            font-weight: 800;
+            color: #1c1c1c;
+            margin-bottom: 10px;
+            letter-spacing: -0.4px;
+            line-height: 1.1;
+        }
+
+        .success-amount .decimals {
+            font-size: 14.5px;
+            font-weight: 700;
+            vertical-align: super;
+            position: relative;
+            top: -4px;
+            margin-left: 1px;
+        }
+
+        .success-transferred-to {
+            font-size: 14px;
+            color: #787878;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .success-receiver-name {
+            font-size: 18.5px;
+            font-weight: 700;
+            color: #222222;
+            margin-bottom: 9px;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        .success-receiver-number {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #787878;
+            letter-spacing: 0.15px;
+        }
+
+        /* Divider with left/right semi-circular cutouts (used on ALL 3 lines) */
+        .success-divider-cutout {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 2px;
+            margin: 0;
+        }
+
+        .success-divider-cutout::before,
+        .success-divider-cutout::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background-color: #ececec;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .success-divider-cutout::before {
+            left: -7px;
+            box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .success-divider-cutout::after {
+            right: -7px;
+            box-shadow: inset 2px 0 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .success-dashed-line {
+            width: 100%;
+            border-bottom: 1.8px dashed #e2e4e8;
+            margin: 0 22px;
+        }
+
+        /* Block 2: Transaction Fee (~46px height) */
+        .receipt-fee-block {
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            min-height: 46px;
+        }
+
+        /* Block 3: From (~84px height) */
+        .receipt-from-block {
+            padding: 15px 18px 16px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            text-align: left;
+            min-height: 84px;
+        }
+
+        /* Block 4: TID (~53px height) */
+        .receipt-tid-block {
+            padding: 16px 18px 18px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            min-height: 52px;
+        }
+
+        .success-detail-label {
+            font-size: 14px;
+            color: #585858;
+            font-weight: 500;
+        }
+
+        .success-detail-value {
+            font-size: 14.5px;
+            color: #222222;
+            font-weight: 500;
+            text-align: right;
+            letter-spacing: 0.2px;
+        }
+
+        .success-fee-badge {
+            background-color: #e8f5e9;
+            color: #2e8b57;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 14px;
+            line-height: 1.1;
+        }
+
+        .success-from-right {
+            text-align: right;
+            line-height: 1.35;
+        }
+
+        .success-from-name {
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #222222;
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+        }
+
+        .success-from-account-label,
+        .success-from-number {
+            font-size: 14px;
+            color: #666666;
+            font-weight: 400;
+        }
+
+        /* Securely sent via footer right below card */
+        .success-secure-text {
+            font-size: 11.5px;
+            color: #333333;
+            margin-top: 16px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-weight: 400;
+        }
+
+        .success-secure-icon {
+            height: 17px;
+            width: auto;
+            object-fit: contain;
+            display: inline-block;
+            mix-blend-mode: multiply;
+        }
+
+        .success-button-container {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 356px;
+            justify-content: center;
+            margin-top: 2px;
+            margin-bottom: 24px;
+        }
+
+        .success-btn {
+            flex: 1;
+            padding: 9px 0;
+            border-radius: 20px;
+            border: 1px solid #d5d7dc;
+            background-color: #ffffff;
+            color: #444444;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .success-btn:active {
+            background-color: #f3f4f6;
+        }
+
+        .success-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: #444444;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-phone-screen" id="capture-area">
+        <button class="success-back-btn" onclick="goHome()" aria-label="Back">←</button>
+
+        <div class="success-logo-outer">
+            <div class="success-logo-mid">
+                <div class="success-logo-container">
+                    <img src="https://i.ibb.co/pBS7MV55/164160.jpg" alt="JazzCash Logo" crossorigin="anonymous">
+                </div>
+            </div>
+        </div>
+
+        <div class="success-date-time" id="rec-tid-date">December 10,2026 at 21:29</div>
+        <div class="success-status">Transaction Successful</div>
+        <div class="success-payment-type" id="rec-sub-desc">QR Payment</div>
+
+        <div class="success-receipt-card">
+            <div class="receipt-top-block">
+                <div class="success-amount" id="rec-amt">Rs. 2,000<span class="decimals">.00</span></div>
+                <div class="success-transferred-to">transferred to</div>
+                <div class="success-receiver-name" id="rec-name">Owaisia Broast Shop</div>
+                <div class="success-receiver-number" id="rec-num">Account # 03024954960</div>
+            </div>
+
+            <div class="success-divider-cutout">
+                <div class="success-dashed-line"></div>
+            </div>
+
+            <div class="receipt-fee-block">
+                <span class="success-detail-label">Transaction Fee</span>
+                <span class="success-fee-badge" id="rec-fee">Free</span>
+            </div>
+
+            <div class="success-divider-cutout">
+                <div class="success-dashed-line"></div>
+            </div>
+
+            <div class="receipt-from-block">
+                <span class="success-detail-label">From</span>
+                <div class="success-from-right">
+                    <div class="success-from-name" id="rec-from-name">AZIZ BIBI</div>
+                    <div class="success-from-account-label">Account #</div>
+                    <div class="success-from-number" id="rec-from-number">03084191378</div>
+                </div>
+            </div>
+
+            <div class="success-divider-cutout">
+                <div class="success-dashed-line"></div>
+            </div>
+
+            <div class="receipt-tid-block">
+                <span class="success-detail-label">TID</span>
+                <span class="success-detail-value" id="rec-footer-tid">433005368276</span>
+            </div>
+        </div>
+
+        <div class="success-secure-text">
+            Securely sent via <img src="https://i.ibb.co/9HSRyfTC/1.png" alt="JazzCash" class="success-secure-icon" crossorigin="anonymous">
+        </div>
+
+        <div class="success-button-container">
+            <button class="success-btn" id="saveBtn" onclick="downloadReceiptNew()">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Save
+            </button>
+            <button class="success-btn" id="shareBtn" onclick="shareReceiptNew()">
+                <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                Share with notifier
+            </button>
+        </div>
+    </div>
+
+    <audio id="payment-success-sound" preload="auto">
+        <source src="./1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const DEFAULT_RECEIPT = {
+            id: '433005368276',
+            type: 'QR Payment',
+            direction: 'out',
+            recipient: 'Owaisia Broast Shop',
+            detail: '03024954960',
+            amount: 2000,
+            fromName: 'AZIZ BIBI',
+            fromNumber: '03084191378',
+            fee: 'Free',
+            date: '2026-12-10T21:29:00',
+            playSound: false
+        };
+
+        function formatReceiptDate(dateValue) {
+            const date = new Date(dateValue || Date.now());
+            if (Number.isNaN(date.getTime())) return 'December 10,2026 at 21:29';
+            const months = [
+                'January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'
+            ];
+            const day = date.getDate();
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            return `${months[date.getMonth()]} ${day},${date.getFullYear()} at ${hours}:${minutes}`;
+        }
+
+        function formatReceiptAmountHtml(amount) {
+            const num = Number(amount || 0);
+            const parts = num.toFixed(2).split('.');
+            const intPart = Number(parts[0]).toLocaleString('en-PK');
+            return `Rs. ${intPart}<span class="decimals">.${parts[1]}</span>`;
+        }
+
+        function loadReceiptData() {
+            const params = new URLSearchParams(window.location.search);
+            const targetTid = params.get('tid');
+            let data = null;
+            try {
+                if (targetTid) {
+                    const list = JSON.parse(localStorage.getItem('jazzcash_transactions') || '[]');
+                    const found = list.find(t => String(t.id) === String(targetTid) || String(t.tid) === String(targetTid));
+                    if (found) data = found;
+                }
+                if (!data) {
+                    const raw = localStorage.getItem('jazzcash_receipt_data') || localStorage.getItem('jazzcash_action_data');
+                    if (raw) data = JSON.parse(raw);
+                }
+            } catch (e) {}
+
+            const item = Object.assign({}, DEFAULT_RECEIPT, data || {});
+
+            document.getElementById('rec-tid-date').innerText = formatReceiptDate(item.date);
+            document.getElementById('rec-sub-desc').innerText = item.direction === 'in'
+                ? ('Received via ' + (item.type || 'JazzCash'))
+                : 'QR Payment';
+            document.getElementById('rec-amt').innerHTML = formatReceiptAmountHtml(item.amount);
+            document.getElementById('rec-name').innerText = item.recipient || '';
+            document.getElementById('rec-num').innerText = item.detail
+                ? (String(item.detail).startsWith('Account #') ? item.detail : 'Account # ' + item.detail)
+                : '';
+            document.getElementById('rec-fee').innerText = item.fee || 'Free';
+            document.getElementById('rec-from-name').innerText = item.fromName || 'AZIZ BIBI';
+            document.getElementById('rec-from-number').innerText = item.fromNumber || '03084191378';
+            document.getElementById('rec-footer-tid').innerText = item.id || item.tid || '';
+
+            if (item.playSound) {
+                item.playSound = false;
+                try {
+                    localStorage.setItem('jazzcash_receipt_data', JSON.stringify(item));
+                } catch (e) {}
+                setTimeout(() => {
+                    const audio = document.getElementById('payment-success-sound');
+                    if (audio) {
+                        audio.volume = 0.9;
+                        audio.play().catch(() => {});
+                    }
+                }, 3000);
+            }
+        }
+
+        function goHome() {
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage('closeReceipt', '*');
+                return;
+            }
+            const params = new URLSearchParams(window.location.search);
+            const fromParam = params.get('from') || localStorage.getItem('jazzcash_receipt_from') || '';
+            if (fromParam === 'statement' || fromParam === 'notif') {
+                localStorage.removeItem('jazzcash_receipt_from');
+                window.location.href = 'statement.html';
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        async function captureScreen() {
+            const captureArea = document.getElementById('capture-area');
+            const buttonContainer = captureArea.querySelector('.success-button-container');
+            const backBtn = captureArea.querySelector('.success-back-btn');
+
+            if (buttonContainer) buttonContainer.style.visibility = 'hidden';
+            if (backBtn) backBtn.style.visibility = 'hidden';
+
+            const canvas = await html2canvas(captureArea, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: '#ffffff'
+            });
+
+            if (buttonContainer) buttonContainer.style.visibility = 'visible';
+            if (backBtn) backBtn.style.visibility = 'visible';
+
+            return canvas;
+        }
+
+        async function downloadReceiptNew() {
+            const canvas = await captureScreen();
+            const image = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.href = image;
+            link.download = 'Transaction_Receipt.png';
+            link.click();
+        }
+
+        async function shareReceiptNew() {
+            const canvas = await captureScreen();
+            canvas.toBlob(async (blob) => {
+                const file = new File([blob], 'receipt.png', { type: 'image/png' });
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Transaction Receipt',
+                            text: 'Here is the transaction receipt.'
+                        });
+                    } catch (error) {
+                        console.log('Error sharing', error);
+                    }
+                } else {
+                    alert('Your browser/device does not support direct sharing. Please use the Save button instead.');
+                }
+            }, 'image/png');
+        }
+
+        window.addEventListener('DOMContentLoaded', loadReceiptData);
+    </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
